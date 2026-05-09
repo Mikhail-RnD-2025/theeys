@@ -20,6 +20,7 @@ import threading
 import time
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 from flask import Flask, render_template_string, request, jsonify, redirect, url_for, abort, send_from_directory, Response
 
