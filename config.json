@@ -1,0 +1,68 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 5000
+  },
+  "paths": {
+    "cameras_db": "rtsp_viewer.db",
+    "sets_db": "rtsp_viewer.db",
+    "hls_cache": "hls_cache"
+  },
+  "ffmpeg": {
+    "h264": "true",
+    "mode": "auto",
+    "logging": {
+      "level": "warning",
+      "stats_period": 1,
+      "hide_banner": true,
+      "generate_report": false
+    },
+    "global": {
+      "transport": "tcp",
+      "buffer_mode": "nobuffer",
+      "error_detection": "ignore_err",
+      "threads": 0,
+      "probe_timeout": 1.5,
+      "probe_analyze_duration": 500000,
+      "probe_size": 1000000,
+      "hls_time": 2,
+      "hls_list_size": 4,
+      "hls_flags": "delete_segments+temp_file+program_date_time"
+    },
+    "copy": {
+      "note": "Прямой поток (без транскодирования)"
+    },
+    "transcode": {
+      "gpu_encoder": "auto",
+      "video_bitrate": "2500k",
+      "video_maxrate": "4000k",
+      "video_bufsize": "8000k",
+      "gop_size": 30,
+      "keyint_min": 30,
+      "audio_bitrate": "48k",
+      "pix_fmt": "yuv420p",
+      "preset": "ultrafast",
+      "tune": "zerolatency"
+    }
+  },
+  "app": {
+    "backoff_max": 30,
+    "stable_runtime_threshold": 60,
+    "gpu_fallback_threshold": 5.0,
+    "cleanup_min_file_size": 512,
+    "default_set": "210"
+  },
+  "cleanup": {
+    "enabled": true,
+    "interval_seconds": 300,
+    "max_age_hours": 24
+  },
+  "performance": {
+    "probe_workers": 64,
+    "max_concurrent_streams": 0,
+    "hls_buffer_length": 1.0,
+    "sse_interval": 0.8,
+    "enable_hls_worker": true,
+    "log_to_stdout": false
+  }
+}
